@@ -1,56 +1,38 @@
 # CLI System Monitor
 
-A terminal system monitor written in Kotlin. The goal is a full-screen
-"cockpit" in the terminal that shows CPU, memory, disk, network, USB and audio
-devices at a glance, with detail screens you switch between using single
-keys. The design and UI mockups are in
-[CLI-System-Monitor-Docs](https://github.com/NinjaShadowBoy/CLI-System-Monitor-Docs).
+A terminal system monitor I started writing in Kotlin as a follow-up to my [Linux hardware notes](https://github.com/NinjaShadowBoy/Studying-how-Linux-interacts-with-hardware). The idea is a full-screen terminal "cockpit" showing CPU, memory, disk, network, USB, and audio status with single-key navigation. Design notes and mockups live in [CLI-System-Monitor-Docs](https://github.com/NinjaShadowBoy/CLI-System-Monitor-Docs).
 
-**Status: early work in progress.** What exists today:
+**Status: early work in progress.** Right now there is:
 
-- A refreshing terminal screen drawn with JLine (cursor positioning, clear
-  screen, non-blocking key reads); press `q` to quit
-- Readers for real stats from the Linux `/proc` filesystem (`/proc/cpuinfo`,
-  `/proc/meminfo`, `/proc/uptime`) in `System.kt`
+- A refreshing terminal screen drawn with JLine (`q` to quit)
+- `/proc` readers for CPU, memory, and uptime in `System.kt` (Linux-only)
 
-The main screen still shows placeholder numbers: the `/proc` readers are not
-wired into it yet, and `Network.kt` and `Storage.kt` are empty.
+The main screen still displays placeholder values; `System.kt` isn't wired into it yet, and `Network.kt` and `Storage.kt` are empty.
 
-## Tech
+## Stack
 
-- Kotlin 2.2 on the JVM (Java 17 toolchain)
-- kotlinx.coroutines for the refresh loop
-- JLine 3 for terminal control
-- kotlinx.serialization
-- Gradle (wrapper included)
+Kotlin 2.2 (JVM toolchain 17), `kotlinx.coroutines`, `kotlinx.serialization`, JLine 3, and Gradle (wrapper included).
 
-Reading `/proc` makes the stats Linux-only.
+## Build and run
 
-## Get it and build it
-
-You need a JDK (17 or newer).
+You need JDK 17+.
 
 ```bash
 git clone https://github.com/NinjaShadowBoy/CLI-System-Monitor.git
 cd CLI-System-Monitor
-chmod +x gradlew          # the wrapper is not marked executable in git
-./gradlew build           # on Windows: gradlew.bat build
+chmod +x gradlew
+./gradlew build
 ```
 
-## Run it
+There's no Gradle `run` task yet, so open the folder in IntelliJ IDEA and run `main()` in `src/main/kotlin/Main.kt` with "Emulate terminal in output console" enabled.
 
-The build has no `run` task yet, so the easiest way is IntelliJ IDEA: open the
-folder as a Gradle project and run `main()` in `src/main/kotlin/Main.kt`. Run it
-in a real terminal for the full-screen display (for example IntelliJ's
-"Emulate terminal in output console" run option).
+## Layout
 
-## Code layout
-
-```
+```text
 src/main/kotlin/
-├── Main.kt      main loop: draws the screen, handles keys
-├── Screen.kt    terminal helpers (clear, goto, run a shell command)
-├── System.kt    CPU, memory and uptime from /proc
-├── Network.kt   (planned)
-└── Storage.kt   (planned)
+├── Main.kt      main loop and key handling
+├── Screen.kt    terminal helpers (clear, goto, shell command)
+├── System.kt    /proc CPU, memory, and uptime readers
+├── Network.kt   empty placeholder
+└── Storage.kt   empty placeholder
 ```
